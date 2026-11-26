@@ -1,0 +1,64 @@
+@model SmartCampusPortal.Models.ServiceRequest
+@{
+    ViewData["Title"] = "Create Campus Service Request";
+}
+
+<section class="form-shell">
+    <div class="card-panel form-card">
+        <div class="form-header">
+            <span class="eyebrow">New Ticket</span>
+            <h1>Create Campus Service Request</h1>
+            <p>Fill out the details below to submit a new campus support request.</p>
+        </div>
+
+        <form asp-action="Create" method="post" class="portal-form">
+            @Html.AntiForgeryToken()
+
+            <div class="form-grid">
+                <div class="field-group">
+                    <label asp-for="StudentName"></label>
+                    <input asp-for="StudentName" class="input-control" placeholder="e.g., Aarav Mehta" />
+                    <span asp-validation-for="StudentName" class="validation-error"></span>
+                </div>
+
+                <div class="field-group">
+                    <label asp-for="Department"></label>
+                    <input asp-for="Department" class="input-control" placeholder="e.g., CE, IT, EC" />
+                    <span asp-validation-for="Department" class="validation-error"></span>
+                </div>
+
+                <div class="field-group">
+                    <label asp-for="ServiceType"></label>
+                    <select asp-for="ServiceType" class="input-control">
+                        <option value="IT Support">IT Support</option>
+                        <option value="Library">Library</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Transport">Transport</option>
+                    </select>
+                    <span asp-validation-for="ServiceType" class="validation-error"></span>
+                </div>
+
+                <div class="field-group">
+                    <label asp-for="Priority"></label>
+                    <select asp-for="Priority" class="input-control">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                    <span asp-validation-for="Priority" class="validation-error"></span>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" rows="4" class="input-control" placeholder="Describe the campus issue or service requirement..."></textarea>
+                <span asp-validation-for="Description" class="validation-error"></span>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+                <a asp-action="Index" class="btn btn-ghost">Back to List</a>
+            </div>
+        </form>
+    </div>
+</section>

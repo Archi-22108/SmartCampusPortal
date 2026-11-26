@@ -1,0 +1,101 @@
+@model IEnumerable<SmartCampusPortal.Models.ServiceRequest>
+@{
+    ViewData["Title"] = "Smart Campus Service Requests";
+    var items = Model?.ToList() ?? new List<SmartCampusPortal.Models.ServiceRequest>();
+    int total = items.Count;
+    int pending = items.Count(x => x.Status.Equals("Pending", StringComparison.OrdinalIgnoreCase));
+    int inProgress = items.Count(x => x.Status.Equals("In Progress", StringComparison.OrdinalIgnoreCase));
+    int resolved = items.Count(x => x.Status.Equals("Resolved", StringComparison.OrdinalIgnoreCase));
+}
+
+<section class="page-hero">
+    <div>
+        <span class="eyebrow">Campus Helpdesk &amp; Operations</span>
+        <h1>Smart Campus Service Requests</h1>
+        <p>Submit campus support tickets, track real-time progress, and consume live records via the REST API.</p>
+    </div>
+    <div class="hero-actions">
+        <a class="btn btn-primary" asp-action="Create">+ Create New Request</a>
+        <a class="btn btn-ghost" href="/api/ServiceApi" target="_blank" rel="noopener">View API Feed</a>
+    </div>
+</section>
+
+<section class="stats-row">
+    <article class="stat-box stat-total">
+        <span>Total Requests</span>
+        <strong>@total</strong>
+    </article>
+    <article class="stat-box stat-pending">
+        <span>Pending</span>
+        <strong>@pending</strong>
+    </article>
+    <article class="stat-box stat-progress">
+        <span>In Progress</span>
+        <strong>@inProgress</strong>
+    </article>
+    <article class="stat-box stat-resolved">
+        <span>Resolved</span>
+        <strong>@resolved</strong>
+    </article>
+</section>
+
+<section class="card-panel">
+    <div class="panel-head">
+        <div>
+            <h2>All Service Tickets</h2>
+            <p>Click <strong>Update Status</strong> on any request to change its workflow stage.</p>
+        </div>
+        <span class="api-chip">Endpoint: <code>GET /api/ServiceApi</code></span>
+    </div>
+
+    <div class="table-container">
+        <table class="portal-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Dept.</th>
+                    <th>Service Type</th>
+                    <th>Description</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!items.Any())
+                {
+                    <tr>
+                        <td colspan="9" class="empty-cell">No service requests found. Click "Create New Request" to add one.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in items)
+                    {
+                        var priorityClass = item.Priority.Equals("High", StringComparison.OrdinalIgnoreCase) ? "prio-high"
+                            : item.Priority.Equals("Low", StringComparison.OrdinalIgnoreCase) ? "prio-low"
+                            : "prio-medium";
+                        var statusClass = item.Status.Equals("Resolved", StringComparison.OrdinalIgnoreCase) ? "status-resolved"
+                            : item.Status.Equals("In Progress", StringComparison.OrdinalIgnoreCase) ? "status-progress"
+                            : "status-pending";
+                        <tr>
+                            <td><span class="id-tag">#@item.RequestId</span></td>
+                            <td class="strong-cell">@item.StudentName</td>
+                            <td><span class="dept-chip">@item.Department</span></td>
+                            <td>@item.ServiceType</td>
+                            <td class="desc-cell">@item.Description</td>
+                            <td><span class="pill @priorityClass">@item.Priority</span></td>
+                            <td><span class="pill @statusClass">@item.Status</span></td>
+                            <td class="date-cell">@item.RequestDate.ToString("dd-MM-yyyy HH:mm")</td>
+                            <td>
+                                <a class="btn-action" asp-action="UpdateStatus" asp-route-id="@item.RequestId">Update Status</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

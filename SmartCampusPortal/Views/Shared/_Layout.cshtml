@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Smart Campus Service Portal</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="portal-header">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="ServiceRequest" asp-action="Index">
+                <span class="brand-mark">SC</span>
+                <span class="brand-text">
+                    <strong>SmartCampus Portal</strong>
+                    <small>Practical 11 &bull; MVC + Database + API</small>
+                </span>
+            </a>
+
+            <nav class="top-nav">
+                <a class="nav-link" asp-controller="ServiceRequest" asp-action="Index">Service Requests</a>
+                <a class="nav-link" href="/api/ServiceApi" target="_blank" rel="noopener">JSON API</a>
+                <a class="btn btn-primary btn-sm" asp-controller="ServiceRequest" asp-action="Create">+ New Request</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-body">
+        @RenderBody()
+    </main>
+
+    <footer class="portal-footer">
+        <div class="container">
+            <p>Practical 11 &bull; Smart Campus Service Portal &bull; ASP.NET Core MVC &amp; REST API</p>
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

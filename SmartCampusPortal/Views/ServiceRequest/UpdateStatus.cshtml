@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Update Request Status";
+    int requestId = ViewBag.RequestId ?? 0;
+    string currentStatus = ViewBag.CurrentStatus as string ?? "Pending";
+    string studentName = ViewBag.StudentName as string ?? "";
+    string serviceType = ViewBag.ServiceType as string ?? "";
+}
+
+<section class="form-shell">
+    <div class="card-panel form-card narrow-card">
+        <div class="form-header">
+            <span class="eyebrow">Workflow Update</span>
+            <h1>Update Request Status</h1>
+            <p>Adjust the current handling state for ticket <strong>#@requestId</strong>.</p>
+        </div>
+
+        <div class="ticket-summary">
+            <div><span>Student</span><strong>@studentName</strong></div>
+            <div><span>Service</span><strong>@serviceType</strong></div>
+            <div><span>Current Status</span><strong>@currentStatus</strong></div>
+        </div>
+
+        <form asp-action="UpdateStatus" method="post" class="portal-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@requestId" />
+
+            <div class="field-group">
+                <label for="status">New Status</label>
+                <select id="status" name="status" class="input-control">
+                    <option value="Pending" selected="@(currentStatus == "Pending" ? "selected" : null)">Pending</option>
+                    <option value="In Progress" selected="@(currentStatus == "In Progress" ? "selected" : null)">In Progress</option>
+                    <option value="Resolved" selected="@(currentStatus == "Resolved" ? "selected" : null)">Resolved</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Update Status</button>
+                <a asp-action="Index" class="btn btn-ghost">Back to List</a>
+            </div>
+        </form>
+    </div>
+</section>
